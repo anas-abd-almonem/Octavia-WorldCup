@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>;كاس العالم في اوكتافيا لاونج</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+            background: linear-gradient(145deg, #2b1f0d 0%, #3e2a16 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fdf5e6;
+        }
+
+        /* الحاوية الرئيسية */
+        .luxury-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fffaf2;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+        }
+
+        /* الرأس الفخم */
+        .gold-header {
+            background: linear-gradient(135deg, #c9a03d, #8b691b);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #f3d572;
+            position: relative;
+        }
+
+        .gold-header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: #fff3cf;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+
+        .gold-header h1 span {
+            background: #2c1d08;
+            padding: 5px 20px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            color: #e9bc5f;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .sub-luxury {
+            font-size: 1rem;
+            color: #f9e2a1;
+            margin-top: 12px;
+            font-weight: 500;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 40px;
+        }
+
+        .venue-badge {
+            background: #e6c87b;
+            color: #3b2a12;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #cb9e4a;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* شريط التبويب */
+        .tabs-lux {
+            display: flex;
+            background: #2b2112;
+            gap: 5px;
+            padding: 0 25px;
+            border-bottom: 2px solid #dba442;
+        }
+
+        .tab-btn-lux {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 18px 28px;
+            cursor: pointer;
+            color: #e9d4a3;
+            transition: all 0.2s;
+            font-family: inherit;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn-lux.active {
+            color: #ffdf8c;
+            border-bottom-color: #f5bc5c;
+            background: #3e301b;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .tab-content-lux {
+            display: none;
+            padding: 30px 25px;
+            background: #fffbf0;
+            animation: fadeLux 0.2s ease;
+        }
+
+        .tab-content-lux.active {
+            display: block;
+        }
+
+        @keyframes fadeLux {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* بطاقات المجموعات (ذهبية وبني) */
+        .groups-grid-lux {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .group-card-lux {
+            background: #fff6e8;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.2s;
+            border: 1px solid #edcf92;
+        }
+
+        .group-card-lux:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(100,60,10,0.2);
+        }
+
+        .group-title-lux {
+            background: #b87c2e;
+            color: #fff2cf;
+            padding: 14px 18px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #f3cd81;
+        }
+
+        .teams-list-lux {
+            padding: 16px 20px;
+        }
+
+        .team-item-lux {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1e3ce;
+            font-size: 1rem;
+            color: #4f3a1f;
+            font-weight: 500;
+        }
+
+        /* قسم المباريات */
+        .day-filter-lux {
+            background: #f7efde;
+            border-radius: 60px;
+            padding: 15px 20px;
+            margin-bottom: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e7cf9c;
+            box-shadow: inset 0 1px 2px white, 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .day-selector-lux {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex: 2;
+        }
+
+        .day-btn-lux {
+            background: #e9dbc8;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #6b4c22;
+        }
+
+        .day-btn-lux.active-day {
+            background: #c7912e;
+            color: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .matches-list-lux {
+            background: #ffffffd9;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid #ebd6ae;
+        }
+
+        .match-card-lux {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid #f5e5ce;
+            transition: background 0.15s;
+        }
+
+        .match-card-lux:hover {
+            background: #fff6e5;
+        }
+
+        .match-teams-lux {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .team-lux {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #4d3516;
+        }
+
+        .vs-lux {
+            color: #b87c2e;
+            font-weight: bold;
+            font-size: 0.8rem;
+            background: #f3e3ce;
+            padding: 2px 12px;
+            border-radius: 30px;
+        }
+
+        .match-time-lux {
+            background: #f3e5cf;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #865d2a;
+        }
+
+        .match-group-lux {
+            background: #ddbc82;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            color: #2d1f0a;
+        }
+
+        .venue-note {
+            background: #e4cfaa;
+            border-right: 6px solid #b47c2e;
+            padding: 14px 20px;
+            margin: 25px 0 10px;
+            border-radius: 28px;
+            font-weight: bold;
+            color: #472f10;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        footer-lux {
+            text-align: center;
+            padding: 20px;
+            background: #efe1c7;
+            font-size: 0.75rem;
+            color: #7b5f38;
+            border-top: 1px solid #dbbc87;
+        }
+
+        @media (max-width: 700px) {
+            .match-card-lux {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .gold-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="luxury-container">
+    <div class="gold-header">
+        <h1> أوكتافيا لاونج <span>OCTAVIA LOUNGE</span></h1>
+        <div class="sub-luxury">كأس العالم 2026 – أجواء راقية ومباشر حصرياً</div>
+    </div>
+    <div class="venue-badge">
+        ✨ جميع المباريات تُعرض على شاشات عملاقة في أوكتافيا لاونج ✨
+        <span style="font-size:0.9rem;">📞 Reservations: +966560610310</span>
+    </div>
+
+    <div class="tabs-lux">
+        <button class="tab-btn-lux active" data-tab="groups">📋 المجموعات</button>
+        <button class="tab-btn-lux" data-tab="matches">📅 المباريات حسب اليوم</button>
+    </div>
+
+    <!-- تبويب المجموعات -->
+    <div class="tab-content-lux active" id="groups-tab">
+        <div class="groups-grid-lux" id="groups-container"></div>
+    </div>
+
+    <!-- تبويب المباريات -->
+    <div class="tab-content-lux" id="matches-tab">
+        <div class="day-filter-lux">
+            <div class="day-selector-lux" id="day-buttons"></div>
+            <div class="match-info-note">⭐ اختر اليوم لترى المباريات في اللاونج</div>
+        </div>
+        <div class="matches-list-lux" id="matches-list"></div>
+        <div class="venue-note">
+            🎶 Music•Coffee•Shisha•Exquisite drinks -- ✨ Your premium lounge,open 24/7 -- 📍 Visit us at: Twaq |Takhassusi |Al-Qirwan |Dhahra Labn
+
+
+        </div>
+    </div>
+
+    <footer-lux>
+        © أوكتافيا لاونج – كأس العالم 2026 | جميع التواريخ بتوقيت مكة | نرحب بكم في فخامة المشاهدة
+    </footer-lux>
+</div>
+
+<script>
+    // ======================= بيانات المجموعات (رسمية) =======================
+    const groupsData = {
+        "A": ["🇲🇽 المكسيك", "🇿🇦 جنوب أفريقيا", "🇰🇷 كوريا الجنوبية", "🇨🇿 جمهورية التشيك"],
+        "B": ["🇨🇦 كندا", "🇧🇦 البوسنة والهرسك", "🇶🇦 قطر", "🇨🇭 سويسرا"],
+        "C": ["🇧🇷 البرازيل", "🇲🇦 المغرب", "🇭🇹 هايتي", "🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا"],
+        "D": ["🇺🇸 الولايات المتحدة", "🇵🇾 باراغواي", "🇦🇺 أستراليا", "🇹🇷 تركيا"],
+        "E": ["🇩🇪 ألمانيا", "🇨🇼 كوراساو", "🇪🇨 الإكوادور", "🇨🇮 كوت ديفوار"],
+        "F": ["🇳🇱 هولندا", "🇯🇵 اليابان", "🇹🇳 تونس", "🇸🇪 السويد"],
+        "G": ["🇪🇸 إسبانيا", "🇨🇻 الرأس الأخضر", "🇸🇦 السعودية", "🇺🇾 أوروغواي"],
+        "H": ["🇧🇪 بلجيكا", "🇪🇬 مصر", "🇮🇷 إيران", "🇳🇿 نيوزيلندا"],
+        "I": ["🇫🇷 فرنسا", "🇸🇳 السنغال", "🇮🇶 العراق", "🇳🇴 النرويج"],
+        "J": ["🇦🇷 الأرجنتين", "🇩🇿 الجزائر", "🇯🇴 الأردن", "🇦🇹 النمسا"],
+        "K": ["🇵🇹 البرتغال", "🇨🇩 الكونغو الديمقراطية", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا", "🇭🇷 كرواتيا"],
+        "L": ["🇬🇭 غانا", "🇵🇦 بنما", "🇨🇴 كولومبيا", "🇺🇿 أوزبكستان"]
+    };
+
+    const matches = [
+        { date: "11 يونيو", day: "الخميس", time: "22:00", group: "A", team1: "🇲🇽 المكسيك", team2: "🇿🇦 جنوب أفريقيا" },
+        { date: "12 يونيو", day: "الجمعة", time: "05:00", group: "A", team1: "🇨🇿 جمهورية التشيك", team2: "🇰🇷 كوريا الجنوبية" },
+        { date: "12 يونيو", day: "الجمعة", time: "22:00", group: "B", team1: "🇨🇦 كندا", team2: "🇧🇦 البوسنة والهرسك" },
+        { date: "13 يونيو", day: "السبت", time: "04:00", group: "D", team1: "🇺🇸 الولايات المتحدة", team2: "🇵🇾 باراغواي" },
+        { date: "13 يونيو", day: "السبت", time: "22:00", group: "B", team1: "🇶🇦 قطر", team2: "🇨🇭 سويسرا" },
+        { date: "14 يونيو", day: "الأحد", time: "01:00", group: "C", team1: "🇧🇷 البرازيل", team2: "🇲🇦 المغرب" },
+        { date: "14 يونيو", day: "الأحد", time: "04:00", group: "C", team1: "🇭🇹 هايتي", team2: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا" },
+        { date: "14 يونيو", day: "الأحد", time: "08:00", group: "E", team1: "🇨🇼 كوراساو", team2: "🇪🇨 الإكوادور" },
+        { date: "14 يونيو", day: "الأحد", time: "23:00", group: "F", team1: "🇳🇱 هولندا", team2: "🇸🇪 السويد" },
+        { date: "15 يونيو", day: "الاثنين", time: "02:00", group: "E", team1: "🇨🇮 كوت ديفوار", team2: "🇩🇪 ألمانيا" },
+        { date: "15 يونيو", day: "الاثنين", time: "05:00", group: "F", team1: "🇹🇳 تونس", team2: "🇯🇵 اليابان" },
+        { date: "15 يونيو", day: "الاثنين", time: "19:00", group: "G", team1: "🇪🇸 إسبانيا", team2: "🇨🇻 الرأس الأخضر" },
+        { date: "15 يونيو", day: "الاثنين", time: "22:00", group: "H", team1: "🇪🇬 مصر", team2: "🇧🇪 بلجيكا" },
+        { date: "16 يونيو", day: "الثلاثاء", time: "01:00", group: "G", team1: "🇸🇦 السعودية", team2: "🇺🇾 أوروغواي" },
+        { date: "16 يونيو", day: "الثلاثاء", time: "04:00", group: "H", team1: "🇮🇷 إيران", team2: "🇳🇿 نيوزيلندا" },
+        { date: "16 يونيو", day: "الثلاثاء", time: "22:00", group: "I", team1: "🇫🇷 فرنسا", team2: "🇳🇴 النرويج" },
+        { date: "17 يونيو", day: "الأربعاء", time: "01:00", group: "I", team1: "🇸🇳 السنغال", team2: "🇮🇶 العراق" },
+        { date: "17 يونيو", day: "الأربعاء", time: "04:00", group: "J", team1: "🇩🇿 الجزائر", team2: "🇦🇷 الأرجنتين" },
+        { date: "17 يونيو", day: "الأربعاء", time: "20:00", group: "K", team1: "🇵🇹 البرتغال", team2: "🇨🇩 الكونغو الديمقراطية" },
+        { date: "17 يونيو", day: "الأربعاء", time: "23:00", group: "K", team1: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا", team2: "🇭🇷 كرواتيا" },
+        { date: "18 يونيو", day: "الخميس", time: "02:00", group: "L", team1: "🇬🇭 غانا", team2: "🇵🇦 بنما" },
+        { date: "18 يونيو", day: "الخميس", time: "05:00", group: "L", team1: "🇨🇴 كولومبيا", team2: "🇺🇿 أوزبكستان" },
+        { date: "18 يونيو", day: "الخميس", time: "19:00", group: "A", team1: "🇰🇷 كوريا الجنوبية", team2: "🇿🇦 جنوب أفريقيا" },
+        { date: "18 يونيو", day: "الخميس", time: "22:00", group: "B", team1: "🇧🇦 البوسنة والهرسك", team2: "🇨🇭 سويسرا" },
+        { date: "19 يونيو", day: "الجمعة", time: "01:00", group: "B", team1: "🇨🇦 كندا", team2: "🇶🇦 قطر" },
+        { date: "19 يونيو", day: "الجمعة", time: "04:00", group: "A", team1: "🇲🇽 المكسيك", team2: "🇨🇿 جمهورية التشيك" },
+        { date: "19 يونيو", day: "الجمعة", time: "22:00", group: "D", team1: "🇦🇺 أستراليا", team2: "🇹🇷 تركيا" },
+        { date: "20 يونيو", day: "السبت", time: "01:00", group: "C", team1: "🇲🇦 المغرب", team2: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا" },
+        { date: "20 يونيو", day: "السبت", time: "03:30", group: "C", team1: "🇧🇷 البرازيل", team2: "🇭🇹 هايتي" },
+        { date: "20 يونيو", day: "السبت", time: "06:00", group: "D", team1: "🇵🇾 باراغواي", team2: "🇺🇸 الولايات المتحدة" },
+        { date: "20 يونيو", day: "السبت", time: "20:00", group: "F", team1: "🇸🇪 السويد", team2: "🇹🇳 تونس" },
+        { date: "20 يونيو", day: "السبت", time: "23:00", group: "E", team1: "🇩🇪 ألمانيا", team2: "🇨🇼 كوراساو" },
+        { date: "21 يونيو", day: "الأحد", time: "03:00", group: "E", team1: "🇪🇨 الإكوادور", team2: "🇨🇮 كوت ديفوار" },
+        { date: "21 يونيو", day: "الأحد", time: "07:00", group: "F", team1: "🇯🇵 اليابان", team2: "🇳🇱 هولندا" },
+        { date: "21 يونيو", day: "الأحد", time: "19:00", group: "G", team1: "🇺🇾 أوروغواي", team2: "🇪🇸 إسبانيا" },
+        { date: "21 يونيو", day: "الأحد", time: "22:00", group: "H", team1: "🇧🇪 بلجيكا", team2: "🇮🇷 إيران" },
+        { date: "22 يونيو", day: "الاثنين", time: "01:00", group: "G", team1: "🇨🇻 الرأس الأخضر", team2: "🇸🇦 السعودية" },
+        { date: "22 يونيو", day: "الاثنين", time: "04:00", group: "H", team1: "🇳🇿 نيوزيلندا", team2: "🇪🇬 مصر" },
+        { date: "23 يونيو", day: "الثلاثاء", time: "00:00", group: "I", team1: "🇮🇶 العراق", team2: "🇫🇷 فرنسا" },
+        { date: "23 يونيو", day: "الثلاثاء", time: "03:00", group: "I", team1: "🇳🇴 النرويج", team2: "🇸🇳 السنغال" },
+        { date: "23 يونيو", day: "الثلاثاء", time: "06:00", group: "J", team1: "🇦🇷 الأرجنتين", team2: "🇯🇴 الأردن" },
+        { date: "23 يونيو", day: "الثلاثاء", time: "20:00", group: "K", team1: "🇭🇷 كرواتيا", team2: "🇵🇹 البرتغال" },
+        { date: "23 يونيو", day: "الثلاثاء", time: "23:00", group: "L", team1: "🇵🇦 بنما", team2: "🇨🇴 كولومبيا" },
+        { date: "24 يونيو", day: "الأربعاء", time: "02:00", group: "L", team1: "🇺🇿 أوزبكستان", team2: "🇬🇭 غانا" },
+        { date: "24 يونيو", day: "الأربعاء", time: "05:00", group: "K", team1: "🇨🇩 الكونغو الديمقراطية", team2: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا" },
+        { date: "24 يونيو", day: "الأربعاء", time: "22:00", group: "B", team1: "🇨🇭 سويسرا", team2: "🇨🇦 كندا" },
+        { date: "25 يونيو", day: "الخميس", time: "01:00", group: "C", team1: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 اسكتلندا", team2: "🇧🇷 البرازيل" },
+        { date: "25 يونيو", day: "الخميس", time: "01:00", group: "C", team1: "🇲🇦 المغرب", team2: "🇭🇹 هايتي" },
+        { date: "25 يونيو", day: "الخميس", time: "04:00", group: "A", team1: "🇿🇦 جنوب أفريقيا", team2: "🇲🇽 المكسيك" },
+        { date: "25 يونيو", day: "الخميس", time: "04:00", group: "A", team1: "🇰🇷 كوريا الجنوبية", team2: "🇨🇿 جمهورية التشيك" },
+        { date: "25 يونيو", day: "الخميس", time: "23:00", group: "E", team1: "🇨🇼 كوراساو", team2: "🇪🇨 الإكوادور" },
+        { date: "26 يونيو", day: "الجمعة", time: "02:00", group: "F", team1: "🇳🇱 هولندا", team2: "🇹🇳 تونس" },
+        { date: "26 يونيو", day: "الجمعة", time: "02:00", group: "F", team1: "🇸🇪 السويد", team2: "🇯🇵 اليابان" },
+        { date: "26 يونيو", day: "الجمعة", time: "22:00", group: "I", team1: "🇫🇷 فرنسا", team2: "🇸🇳 السنغال" },
+        { date: "27 يونيو", day: "السبت", time: "00:00", group: "K", team1: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 إنجلترا", team2: "🇵🇦 بنما" },
+        { date: "27 يونيو", day: "السبت", time: "02:30", group: "K", team1: "🇨🇴 كولومبيا", team2: "🇵🇹 البرتغال" },
+        { date: "27 يونيو", day: "السبت", time: "05:00", group: "J", team1: "🇩🇿 الجزائر", team2: "🇦🇹 النمسا" }
+    ];
+
+    // عرض المجموعات
+    const groupsContainer = document.getElementById('groups-container');
+    function renderGroups() {
+        let html = '';
+        for (let [group, teams] of Object.entries(groupsData)) {
+            html += `
+                <div class="group-card-lux">
+                    <div class="group-title-lux">المجموعة ${group}</div>
+                    <div class="teams-list-lux">
+                        ${teams.map(team => `<div class="team-item-lux"><span style="font-size:1.3rem;">${team.slice(0,2)}</span> ${team}</div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        groupsContainer.innerHTML = html;
+    }
+
+    // استخراج التواريخ الفريدة
+    const uniqueDates = [...new Map(matches.map(m => [m.date, { date: m.date, day: m.day }])).values()];
+    const dateOrder = ["11 يونيو","12 يونيو","13 يونيو","14 يونيو","15 يونيو","16 يونيو","17 يونيو","18 يونيو","19 يونيو","20 يونيو","21 يونيو","22 يونيو","23 يونيو","24 يونيو","25 يونيو","26 يونيو","27 يونيو"];
+    uniqueDates.sort((a,b) => dateOrder.indexOf(a.date) - dateOrder.indexOf(b.date));
+    let currentDate = uniqueDates.length ? uniqueDates[0].date : null;
+
+    function renderDayButtons() {
+        const container = document.getElementById('day-buttons');
+        container.innerHTML = uniqueDates.map(d => `
+            <button class="day-btn-lux ${currentDate === d.date ? 'active-day' : ''}" data-date="${d.date}">
+                ${d.date} (${d.day})
+            </button>
+        `).join('');
+        document.querySelectorAll('.day-btn-lux').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                currentDate = btn.getAttribute('data-date');
+                renderDayButtons();
+                renderMatchesForDate(currentDate);
+            });
+        });
+    }
+
+    function renderMatchesForDate(date) {
+        const matchesListDiv = document.getElementById('matches-list');
+        const filtered = matches.filter(m => m.date === date);
+        if (filtered.length === 0) {
+            matchesListDiv.innerHTML = `<div class="no-matches" style="text-align:center;padding:40px;">لا توجد مباريات في هذا اليوم في أوكتافيا لاونج ✨</div>`;
+            return;
+        }
+        let html = '';
+        filtered.forEach(m => {
+            html += `
+                <div class="match-card-lux">
+                    <div class="match-teams-lux">
+                        <div class="team-lux">${m.team1}</div>
+                        <div class="vs-lux">⚡ VS ⚡</div>
+                        <div class="team-lux">${m.team2}</div>
+                    </div>
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap:wrap;">
+                        <div class="match-time-lux">⏰ ${m.time}</div>
+                        <div class="match-group-lux">المجموعة ${m.group}</div>
+                    </div>
+                </div>
+            `;
+        });
+        matchesListDiv.innerHTML = html;
+    }
+
+    // تبديل التبويبات
+    const tabBtns = document.querySelectorAll('.tab-btn-lux');
+    const tabsContents = document.querySelectorAll('.tab-content-lux');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabsContents.forEach(tab => {
+                if (tab.id === `${tabId}-tab`) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+            if (tabId === 'matches' && currentDate) renderMatchesForDate(currentDate);
+        });
+    });
+
+    renderGroups();
+    renderDayButtons();
+    if (currentDate) renderMatchesForDate(currentDate);
+</script>
+</body>
+</html>
